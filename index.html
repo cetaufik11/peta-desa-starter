@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta Desa Contoh</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f7f5ec; color: #173d33; font: 1rem/1.5 system-ui,sans-serif }
+main { max-width: 72rem; margin: auto; padding: clamp(1rem,4vw,3rem) }
+h1 { margin: 0; font: bold clamp(2rem,5vw,4rem)/1.2 Georgia,serif }
+#map { height: 60vh; background: #dbe5dc; border-radius: .6rem }
+button { margin: .25rem .5rem .25rem 0; padding: .6rem 1rem; border: 1px solid #597667; border-radius: .4rem; background: white; color: inherit; cursor: pointer }
+</style>
+<main><h1>Peta Desa Contoh</h1><p>Lokasi fiktif untuk mencoba template. Pilih tempat untuk melihatnya di peta.</p>
+<div id="map" aria-label="Peta lokasi desa"></div><h2>Daftar tempat</h2><div id="places"></div><p id="status" role="status">Memuat lokasi…</p></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+async function loadMap() {
+  const map = L.map('map').setView([-7.25, 110.05], 14);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+  const response = await fetch('./data/tempat.geojson');
+  if (!response.ok) throw new Error('data');
+  const data = await response.json();
+  const group = L.geoJSON(data, {
+    filter: feature => feature.geometry?.type === 'Point',
+    onEachFeature(feature, marker) {
+      const name = feature.properties?.nama || 'Tempat';
+      const label = document.createElement('strong');
+      label.textContent = name;
+      marker.bindPopup(label);
+      const button = document.createElement('button');
+      button.textContent = name;
+      button.onclick = () => { map.setView(marker.getLatLng(), 16); marker.openPopup(); };
+      document.querySelector('#places').append(button);
+    }
+  }).addTo(map);
+  const bounds = group.getBounds();
+  if (bounds.isValid()) map.fitBounds(bounds.pad(0.2), {maxZoom: 16});
+  document.querySelector('#status').textContent = group.getLayers().length + ' lokasi';
+}
+loadMap().catch(() => document.querySelector('#status').textContent = 'Gagal memuat peta. Periksa koneksi dan berkas data/tempat.geojson.');
+</script>
+</html>
