@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Balai Desa Contoh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.05,
+          -7.25
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Pasar Contoh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.054,
+          -7.248
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Taman Contoh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.048,
+          -7.252
+        ]
+      }
+    }
+  ]
+}
